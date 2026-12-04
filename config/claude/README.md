@@ -24,8 +24,10 @@ linked.
   adasvf branches and their notes, `/sync` pulls and pushes repos (both only
   the user can start), `/instruct` picks where a new instruction belongs
   (CLAUDE.md, notes, a skill, a hook, ...) and applies it after approval (only
-  the user can start it), and `/save-answer` saves the last chat answer to a
-  dated Markdown file in the repo root (only the user can start it).
+  the user can start it), `/save-answer` saves the last chat answer to a
+  dated Markdown file in the repo root (only the user can start it), and
+  `/clean-history` rewrites a pushed branch (drops `TEMP:` commits) and
+  force-pushes it with a lease (only the user can start it).
 - `brave-mcp.json`, `brave-live-mcp.json`: opt-in browser access, see below.
 
 ## Table of contents
