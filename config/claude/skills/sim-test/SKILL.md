@@ -41,9 +41,18 @@ Arguments: $ARGUMENTS
    config, read the last attempt's `metadata.json` (`exit_code`, 0 = pass) and
    `Validation/sim.json`. For a failed attempt, read its FAIL check lines
    (`grep -- '-> FAIL' app.log`) and the whole `[SM][HighLevelVParkingState]`
-   transition sequence in `app.log`, not only the last state line.
+   transition sequence in `app.log`, not only the last state line. For every
+   attempt that passed, read the warnings too: `grep -- '-> PASS (WARN)'
+   app.log` (a passing check outside its warn bounds; the line is
+   `[--sim]   <name>: actual=<a> target=<t> tolerance=<tol> warn_tolerance=<w>
+   -> PASS (WARN)` or `... min=<lo> max=<hi> warn_min=<..> warn_max=<..> ->
+   PASS (WARN)`). `Validation/sim.json` has the count (`validation_warnings`)
+   and per check `warned`. A config with only warnings counts as passed.
 5. Report tersely, with no interim status messages. One line per config:
-   `<config file name without folder and .yml> passed at <X>x.`, or on failure
+   `<config file name without folder and .yml> passed at <X>x.` (with
+   warnings: `<name> passed at <X>x with warnings: <each warned check as name
+   actual <a> (warn <warn bounds>)>.`, e.g. `target_x_m actual 3.12 (warn
+   ±0.4)`), or on failure
    `<name> failed (<speed>: <exit code>, ...): <each failing check as name actual vs target±tolerance>.`
    Then one line `Results: <folder of the last attempt>`. On a build failure,
    instead quote the first compiler error. Nothing else unless the user's
