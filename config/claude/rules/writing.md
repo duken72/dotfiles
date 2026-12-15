@@ -12,6 +12,9 @@ them easily:
   in R"); when two signs interact, add a worked example with numbers.
 - For a predicted test result, say "passes" or "fails" and the margin against
   its tolerance, with numbers.
+- Describe the code as it is now. The story of how it got here (what it
+  did before, which runs failed, what a fix changed) goes in the commit
+  message. A reason that still holds, or a value's source, stays.
 
 When moving content out of `AGENTS.md` or `CLAUDE.md` into a doc, keep there
 what agents need on most tasks (rules they'd otherwise miss, frequent build,
