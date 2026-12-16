@@ -326,6 +326,7 @@ alias    ws='c ~/WS'
 alias  ad='c ~/WS/adasvf && gst'
 alias ada='c ~/WS/adasvf2 && gst'
 alias adb='c ~/WS/adasvf3 && gst'
+alias adc='c ~/WS/adasvf4 && gst'
 alias  vf='c ~/WS/adle-vf && gst'
 # ROS 2
 # Pick the setup file of the shell this file is sourced in, not the login shell
