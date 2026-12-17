@@ -24,6 +24,10 @@ if not hyde then
 	end
 	handle:close()
 	dofile(entry)
+	-- hyde.lua ends with check_require("hyprland"), which loads this file again with `hyde` set.
+	-- Stop here so the rest runs once (else two caffeine toggles cancel out, hyprsunset/ibus start twice).
+	-- If a HyDE update drops that check_require line, this return skips all user config below.
+	return
 end
 
 -- emptty starts Hyprland without ~/.profile, so hyde-shell (in ~/.local/bin) isn't found
@@ -46,8 +50,11 @@ require("userprefs") -- Your hyprland configuration // Edit this file to change 
 -- Or execute your favorite apps at launch like this:
 
 hl.on("hyprland.start", function()
-	hl.exec_cmd("hyprsunset")
-	hl.exec_cmd("ibus start --type wayland")
-	hl.exec_cmd("hyde-shell caffeine -t -q -P waybar,21") -- caffeine state resets each login; toggle it on
-	-- waybar, wallpaper and theme are started by HyDE (~/.local/share/hypr/lua/start_up.lua)
+	-- ibus start restarts a running daemon; skip if one is up (two starts crash both ibus-ui-gtk3)
+	hl.exec_cmd("pgrep -x ibus-daemon >/dev/null || ibus start --type wayland")
+	-- caffeine state resets each login; toggle it on. hypridle only notices
+	-- inhibitors added after it subscribes to logind, so wait for it to start.
+	-- shortcut: fixed 5 s delay, poll hypridle if it ever starts slower
+	hl.exec_cmd("sleep 5 && hyde-shell caffeine -t -q -P waybar,21")
+	-- waybar, wallpaper, theme and hyprsunset are started by HyDE (~/.local/share/hypr/lua/start_up.lua)
 end)
