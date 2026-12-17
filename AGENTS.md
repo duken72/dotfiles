@@ -123,3 +123,9 @@ scripts run cleanly and symlinks land where the relevant `run.sh`, `dfs.sh` or
   `intel_backlight`. The Acer's brightness needs DDC/CI (`ddcutil`).
 - `dfs/.git-credentials` is a plain template without a secret:
   `[token_key_here]` is a placeholder. Don't flag it as a leaked credential.
+- HyDE's `~/.local/share/hypr/hyde.lua` ends with `check_require("hyprland")`,
+  which loads `config/hypr/hyprland.lua` a second time. `hyprland.lua` returns
+  right after its own `dofile` of `hyde.lua`, so its body runs once; without
+  that `return`, every startup command runs twice (two
+  `hyde-shell caffeine -t` calls cancel each other out). After a HyDE update,
+  check that `hyde.lua` still has that line, or none of `hyprland.lua` loads.
